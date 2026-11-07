@@ -1,0 +1,237 @@
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
+        <link rel="stylesheet" type="text/css" href="styles.css">
+        <style>
+            /* ── Base ── */
+            body {
+                background-color: transparent !important;   /* ← NO TOCAR: va en iframe */
+                margin: 0;
+                padding: 0;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                font-size: 14px;
+                color: #e8e2d4;
+            }
+
+            /* ── Tabla ── */
+            #tabla-paises {
+                width: 100% !important;
+                margin-top: 10px !important;
+                border-collapse: collapse !important;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+            }
+
+            #tabla-paises thead th {
+                background-color: #1f1913 !important;
+                color: #f0b64b !important;
+                font-size: 14px !important;
+                font-weight: 600 !important;
+                padding: 11px 12px !important;
+                border-bottom: 2px solid #3d2e20 !important;
+                text-align: left !important;
+                background-image: none !important;   /* apaga las flechas PNG invisibles */
+            }
+
+            #tabla-paises tbody td {
+                font-size: 14px !important;
+                padding: 10px 12px !important;
+                border-bottom: 1px solid #241c14 !important;
+                line-height: 1.4 !important;
+                color: #d8d1c2 !important;
+            }
+
+            #tabla-paises tbody tr:nth-child(even) {
+                background-color: #14100b !important;
+            }
+            #tabla-paises tbody tr:hover {
+                background-color: #2a2118 !important;
+            }
+
+            /* ── Flechas de orden ── */
+            #tabla-paises thead th.sorting::after      { content: " ⇅"; font-size: 10px; color: #6b5d4a; }
+            #tabla-paises thead th.sorting_asc::after  { content: " ▲"; font-size: 10px; color: #f0b64b; }
+            #tabla-paises thead th.sorting_desc::after { content: " ▼"; font-size: 10px; color: #f0b64b; }
+
+            /* ── Botón de columnas ── */
+            .dt-button.buttons-colvis {
+                background: #1f1913 !important;
+                color: #f0b64b !important;
+                border: 1px solid #3d2e20 !important;
+                border-radius: 6px !important;
+                padding: 6px 12px !important;
+                font-size: 14px !important;
+                font-weight: 600 !important;
+                margin-bottom: 10px !important;
+            }
+            .dt-button.buttons-colvis:hover {
+                background: #2a2118 !important;
+                border-color: #f0b64b !important;
+            }
+
+            /* ── Menú desplegable del colvis (viene blanco) ── */
+            .dt-button-collection {
+                background: #1f1913 !important;
+                border: 1px solid #3d2e20 !important;
+                border-radius: 6px !important;
+            }
+            .dt-button-collection a.dt-button {
+                color: #e8e2d4 !important;
+                background: transparent !important;
+            }
+            .dt-button-collection a.dt-button:hover {
+                background: #2a2118 !important;
+                color: #f0b64b !important;
+            }
+
+            /* ── Buscador ── */
+            .dataTables_wrapper .dataTables_filter { font-size: 14px !important; color: #a89c85; }
+            .dataTables_wrapper .dataTables_filter input {
+                background: #14100b !important;
+                border: 1px solid #3d2e20 !important;
+                border-radius: 6px !important;
+                padding: 5px 10px !important;
+                font-size: 14px !important;
+                color: #e8e2d4 !important;
+            }
+            .dataTables_wrapper .dataTables_filter input:focus {
+                border-color: #f0b64b !important;
+                outline: none;
+            }
+            .dataTables_wrapper .dataTables_filter input::placeholder { color: #6b5d4a; }
+
+            /* ── Textos nativos de DataTables (vienen gris oscuro) ── */
+            .dataTables_wrapper .dataTables_info,
+            .dataTables_wrapper .dataTables_length,
+            .dataTables_wrapper .dataTables_length label,
+            .dataTables_wrapper .dataTables_filter label {
+                color: #a89c85 !important;
+                font-size: 14px !important;
+            }
+
+            .dataTables_wrapper .dataTables_length select {
+                background: #14100b !important;
+                color: #e8e2d4 !important;
+                border: 1px solid #3d2e20 !important;
+                border-radius: 6px !important;
+                padding: 4px 8px !important;
+            }
+
+            /* ── Paginación ── */
+            .dataTables_wrapper .dataTables_paginate { font-size: 14px !important; }
+            .dataTables_wrapper .dataTables_paginate .paginate_button {
+                color: #a89c85 !important;
+                background: transparent !important;
+                border: 1px solid transparent !important;
+                border-radius: 6px !important;
+            }
+            .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+                background: #2a2118 !important;
+                color: #f0b64b !important;
+                border-color: #3d2e20 !important;
+            }
+            .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+            .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+                background: #f0b64b !important;
+                color: #1f1710 !important;
+                border: 1px solid #f0b64b !important;
+            }
+            .dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+            .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover {
+                color: #6b5d4a !important;
+                background: transparent !important;
+            }
+        </style>
+    </head>
+    <body>
+
+        <table id="tabla-paises" class="display compact" border="0">
+            <thead>
+                <tr>
+                    <th>País</th>
+                    <th>Región / Continente</th>
+                    <th>Peso Global</th>
+                    <th>Peso en Región</th>
+                    <th>N° Empresas</th>
+                    <th>Empresa Líder</th>
+                    <th>Líder (Peso Global)</th>
+                    <th>Líder (Peso País)</th>
+                </tr>
+            </thead>
+        </table>
+
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+        <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+        <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.colVis.min.js"></script>
+        
+        <script>
+            $(document).ready(function() {
+                var mapeoBanderas = {
+                    "United States": "🇺🇸", "Canada": "🇨🇦", "Mexico": "🇲🇽", "Argentina": "🇦🇷", "Brazil": "🇧🇷", "Chile": "🇨🇱", "Colombia": "🇨🇴", "Peru": "🇵🇪", "United Kingdom": "🇬🇧", "Germany": "🇩🇪", "France": "🇫🇷", "Italy": "🇮🇹", "Spain": "🇪🇸", "Netherlands": "🇳🇱", "Belgium": "🇧🇪", "Switzerland": "🇨🇭", "Austria": "🇦🇹", "Ireland": "🇮🇪", "Denmark": "🇩🇰", "Finland": "🇫🇮", "Norway": "🇳🇴", "Sweden": "🇸🇪", "Portugal": "🇵🇹", "Greece": "🇬🇷", "Poland": "🇵🇱", "Czech Republic": "🇨🇿", "Hungary": "🇭🇺", "Turkey": "🇹🇷", "Japan": "🇯🇵", "China": "🇨🇳", "South Korea": "🇰🇷", "Taiwan": "🇹🇼", "Taiwan, Province Of China": "🇹🇼", "Hong Kong": "🇭🇰", "Singapore": "🇸🇬", "Malaysia": "🇲🇾", "Indonesia": "🇮🇩", "Philippines": "🇵🇭", "Thailand": "🇹🇭", "India": "🇮🇳", "Israel": "🇮🇱", "Saudi Arabia": "🇸🇦", "United Arab Emirates": "🇦🇪", "Qatar": "🇶🇦", "Kuwait": "🇰🇼", "Bahrain": "🇧🇭", "Egypt": "🇪🇬", "Australia": "🇦🇺", "New Zealand": "🇳🇿", "South Africa": "🇿🇦", "Cayman Islands": "🇰🇾", "Bermuda": "🇧🇲"
+                };
+
+                var datosPaises = [{"pais":"United States","region":"Norteamérica","peso_global_num":61.3223423653,"peso_global_str":"61.32%","peso_continente_num":95.1567834773,"peso_continente_str":"95.16%","cant_empresas":1991,"top_empresa":"Apple","top_empresa_peso_global_num":1.7036783824,"top_empresa_peso_global_str":"1.70%","top_empresa_peso_pais_num":2.7782343542,"top_empresa_peso_pais_str":"2.78%"},{"pais":"Japan","region":"Asia-Pacífico","peso_global_num":7.4429451208,"peso_global_str":"7.44%","peso_continente_num":37.3747152988,"peso_continente_str":"37.37%","cant_empresas":1071,"top_empresa":"Tobu Railway","top_empresa_peso_global_num":0.0802979061,"top_empresa_peso_global_str":"0.08%","top_empresa_peso_pais_num":1.0788458705,"top_empresa_peso_pais_str":"1.08%"},{"pais":"United Kingdom","region":"Europa","peso_global_num":3.1937879284,"peso_global_str":"3.19%","peso_continente_num":25.1608612571,"peso_continente_str":"25.16%","cant_empresas":241,"top_empresa":"Shell","top_empresa_peso_global_num":0.1218528078,"top_empresa_peso_global_str":"0.12%","top_empresa_peso_pais_num":3.8153067932,"top_empresa_peso_pais_str":"3.82%"},{"pais":"Taiwan","region":"Asia-Pacífico","peso_global_num":3.1240803023,"peso_global_str":"3.12%","peso_continente_num":15.6875551244,"peso_continente_str":"15.69%","cant_empresas":626,"top_empresa":"Taiwan Semiconductor Company","top_empresa_peso_global_num":0.6706956537,"top_empresa_peso_global_str":"0.67%","top_empresa_peso_pais_num":21.4685791924,"top_empresa_peso_pais_str":"21.47%"},{"pais":"Canada","region":"Norteamérica","peso_global_num":3.0938358662,"peso_global_str":"3.09%","peso_continente_num":4.800851668,"peso_continente_str":"4.80%","cant_empresas":239,"top_empresa":"Tamarack Valley Energy","top_empresa_peso_global_num":0.1172257533,"top_empresa_peso_global_str":"0.12%","top_empresa_peso_pais_num":3.7890100967,"top_empresa_peso_pais_str":"3.79%"},{"pais":"South Korea","region":"Asia-Pacífico","peso_global_num":2.2092738659,"peso_global_str":"2.21%","peso_continente_num":11.0938587366,"peso_continente_str":"11.09%","cant_empresas":286,"top_empresa":"Samsung Electronics","top_empresa_peso_global_num":0.6086758753,"top_empresa_peso_global_str":"0.61%","top_empresa_peso_pais_num":27.5509471562,"top_empresa_peso_pais_str":"27.55%"},{"pais":"China","region":"Asia-Pacífico","peso_global_num":2.1488261411,"peso_global_str":"2.15%","peso_continente_num":10.7903207598,"peso_continente_str":"10.79%","cant_empresas":380,"top_empresa":"Tencent","top_empresa_peso_global_num":0.1630864515,"top_empresa_peso_global_str":"0.16%","top_empresa_peso_pais_num":7.5895601031,"top_empresa_peso_pais_str":"7.59%"},{"pais":"Australia","region":"Asia-Pacífico","peso_global_num":2.0633869978,"peso_global_str":"2.06%","peso_continente_num":10.3612884876,"peso_continente_str":"10.36%","cant_empresas":201,"top_empresa":"Regis Resources","top_empresa_peso_global_num":0.095658317,"top_empresa_peso_global_str":"0.10%","top_empresa_peso_pais_num":4.6359852548,"top_empresa_peso_pais_str":"4.64%"},{"pais":"India","region":"Asia-Pacífico","peso_global_num":1.6702906497,"peso_global_str":"1.67%","peso_continente_num":8.3873569515,"peso_continente_str":"8.39%","cant_empresas":839,"top_empresa":"Icici Bank  Spon","top_empresa_peso_global_num":0.0814268309,"top_empresa_peso_global_str":"0.08%","top_empresa_peso_pais_num":4.875009681,"top_empresa_peso_pais_str":"4.88%"},{"pais":"Switzerland","region":"Europa","peso_global_num":1.5827133884,"peso_global_str":"1.58%","peso_continente_num":12.4687151643,"peso_continente_str":"12.47%","cant_empresas":110,"top_empresa":"Roche Holding Ag","top_empresa_peso_global_num":0.1208941267,"top_empresa_peso_global_str":"0.12%","top_empresa_peso_pais_num":7.6384093017,"top_empresa_peso_pais_str":"7.64%"},{"pais":"France","region":"Europa","peso_global_num":1.413579775,"peso_global_str":"1.41%","peso_continente_num":11.1362699693,"peso_continente_str":"11.14%","cant_empresas":107,"top_empresa":"Totalenergies Se","top_empresa_peso_global_num":0.0656599815,"top_empresa_peso_global_str":"0.07%","top_empresa_peso_pais_num":4.6449434709,"top_empresa_peso_pais_str":"4.64%"},{"pais":"Germany","region":"Europa","peso_global_num":1.355807939,"peso_global_str":"1.36%","peso_continente_num":10.6811398284,"peso_continente_str":"10.68%","cant_empresas":141,"top_empresa":"Allianz Se","top_empresa_peso_global_num":0.0749951893,"top_empresa_peso_global_str":"0.07%","top_empresa_peso_pais_num":5.5314021382,"top_empresa_peso_pais_str":"5.53%"},{"pais":"Sweden","region":"Europa","peso_global_num":1.068124513,"peso_global_str":"1.07%","peso_continente_num":8.414751787,"peso_continente_str":"8.41%","cant_empresas":146,"top_empresa":"Clas Ohlson Ab B","top_empresa_peso_global_num":0.0455196797,"top_empresa_peso_global_str":"0.05%","top_empresa_peso_pais_num":4.2616454524,"top_empresa_peso_pais_str":"4.26%"},{"pais":"Netherlands","region":"Europa","peso_global_num":0.7352367058,"peso_global_str":"0.74%","peso_continente_num":5.7922407998,"peso_continente_str":"5.79%","cant_empresas":47,"top_empresa":"Asml Holding","top_empresa_peso_global_num":0.133037609,"top_empresa_peso_global_str":"0.13%","top_empresa_peso_pais_num":18.0945276492,"top_empresa_peso_pais_str":"18.09%"},{"pais":"Israel","region":"África \/ Medio Oriente","peso_global_num":0.7274970434,"peso_global_str":"0.73%","peso_continente_num":40.2499896942,"peso_continente_str":"40.25%","cant_empresas":99,"top_empresa":"Clal Insurance Enterpr Hldgs","top_empresa_peso_global_num":0.0736951158,"top_empresa_peso_global_str":"0.07%","top_empresa_peso_pais_num":10.1299539995,"top_empresa_peso_pais_str":"10.13%"},{"pais":"Italy","region":"Europa","peso_global_num":0.6780688668,"peso_global_str":"0.68%","peso_continente_num":5.3418689857,"peso_continente_str":"5.34%","cant_empresas":71,"top_empresa":"Saipem Spa","top_empresa_peso_global_num":0.0597398606,"top_empresa_peso_global_str":"0.06%","top_empresa_peso_pais_num":8.8102939923,"top_empresa_peso_pais_str":"8.81%"},{"pais":"Spain","region":"Europa","peso_global_num":0.5745753593,"peso_global_str":"0.57%","peso_continente_num":4.5265406538,"peso_continente_str":"4.53%","cant_empresas":41,"top_empresa":"Banco Bilbao Vizcaya Sp","top_empresa_peso_global_num":0.0823043819,"top_empresa_peso_global_str":"0.08%","top_empresa_peso_pais_num":14.324384178,"top_empresa_peso_pais_str":"14.32%"},{"pais":"Denmark","region":"Europa","peso_global_num":0.465862742,"peso_global_str":"0.47%","peso_continente_num":3.6700958484,"peso_continente_str":"3.67%","cant_empresas":39,"top_empresa":"Torm  A","top_empresa_peso_global_num":0.0675797547,"top_empresa_peso_global_str":"0.07%","top_empresa_peso_pais_num":14.506366057,"top_empresa_peso_pais_str":"14.51%"},{"pais":"Brazil","region":"Latinoamérica","peso_global_num":0.4418935882,"peso_global_str":"0.44%","peso_continente_num":56.7726115559,"peso_continente_str":"56.77%","cant_empresas":143,"top_empresa":"Petroleo Brasil Sp Pref","top_empresa_peso_global_num":0.0294443992,"top_empresa_peso_global_str":"0.03%","top_empresa_peso_pais_num":6.6632329612,"top_empresa_peso_pais_str":"6.66%"},{"pais":"Singapore","region":"Asia-Pacífico","peso_global_num":0.4409683615,"peso_global_str":"0.44%","peso_continente_num":2.214320635,"peso_continente_str":"2.21%","cant_empresas":51,"top_empresa":"Golden Agri Resources","top_empresa_peso_global_num":0.0661901105,"top_empresa_peso_global_str":"0.07%","top_empresa_peso_pais_num":15.0101722305,"top_empresa_peso_pais_str":"15.01%"},{"pais":"Norway","region":"Europa","peso_global_num":0.4376126488,"peso_global_str":"0.44%","peso_continente_num":3.4475398452,"peso_continente_str":"3.45%","cant_empresas":62,"top_empresa":"Tgs Asa  Nok.25","top_empresa_peso_global_num":0.0553031069,"top_empresa_peso_global_str":"0.06%","top_empresa_peso_pais_num":12.6374562249,"top_empresa_peso_pais_str":"12.64%"},{"pais":"Hong Kong","region":"Asia-Pacífico","peso_global_num":0.3981764715,"peso_global_str":"0.40%","peso_continente_num":1.9994413528,"peso_continente_str":"2.00%","cant_empresas":75,"top_empresa":"Aia Group","top_empresa_peso_global_num":0.0325022748,"top_empresa_peso_global_str":"0.03%","top_empresa_peso_pais_num":8.1627813553,"top_empresa_peso_pais_str":"8.16%"},{"pais":"South Africa","region":"África \/ Medio Oriente","peso_global_num":0.3804185305,"peso_global_str":"0.38%","peso_continente_num":21.0472909394,"peso_continente_str":"21.05%","cant_empresas":59,"top_empresa":"Mtn Group   Zar.0001","top_empresa_peso_global_num":0.0381845459,"top_empresa_peso_global_str":"0.04%","top_empresa_peso_pais_num":10.0375094318,"top_empresa_peso_pais_str":"10.04%"},{"pais":"Belgium","region":"Europa","peso_global_num":0.325111797,"peso_global_str":"0.33%","peso_continente_num":2.5612510911,"peso_continente_str":"2.56%","cant_empresas":28,"top_empresa":"Umicore","top_empresa_peso_global_num":0.0573787967,"top_empresa_peso_global_str":"0.06%","top_empresa_peso_pais_num":17.6489433125,"top_empresa_peso_pais_str":"17.65%"},{"pais":"Saudi Arabia","region":"África \/ Medio Oriente","peso_global_num":0.3098940255,"peso_global_str":"0.31%","peso_continente_num":17.145404846,"peso_continente_str":"17.15%","cant_empresas":122,"top_empresa":"Al Rajhi Bank","top_empresa_peso_global_num":0.0362176418,"top_empresa_peso_global_str":"0.04%","top_empresa_peso_pais_num":11.6871055399,"top_empresa_peso_pais_str":"11.69%"},{"pais":"Finland","region":"Europa","peso_global_num":0.244567444,"peso_global_str":"0.24%","peso_continente_num":1.9267176354,"peso_continente_str":"1.93%","cant_empresas":34,"top_empresa":"Nokian Renkaat Oyj","top_empresa_peso_global_num":0.0345388141,"top_empresa_peso_global_str":"0.03%","top_empresa_peso_pais_num":14.1224087347,"top_empresa_peso_pais_str":"14.12%"},{"pais":"Mexico","region":"Latinoamérica","peso_global_num":0.2107959043,"peso_global_str":"0.21%","peso_continente_num":27.0821625624,"peso_continente_str":"27.08%","cant_empresas":33,"top_empresa":"Grupo Financiero Banorte O","top_empresa_peso_global_num":0.0270715963,"top_empresa_peso_global_str":"0.03%","top_empresa_peso_pais_num":12.8425627579,"top_empresa_peso_pais_str":"12.84%"},{"pais":"Austria","region":"Europa","peso_global_num":0.1894599471,"peso_global_str":"0.19%","peso_continente_num":1.4925773248,"peso_continente_str":"1.49%","cant_empresas":17,"top_empresa":"Austria Technologie","top_empresa_peso_global_num":0.0501504078,"top_empresa_peso_global_str":"0.05%","top_empresa_peso_pais_num":26.4701899234,"top_empresa_peso_pais_str":"26.47%"},{"pais":"United Arab Emirates","region":"África \/ Medio Oriente","peso_global_num":0.1773995318,"peso_global_str":"0.18%","peso_continente_num":9.8149255628,"peso_continente_str":"9.81%","cant_empresas":38,"top_empresa":"Emaar Properties Pjsc","top_empresa_peso_global_num":0.0204529079,"top_empresa_peso_global_str":"0.02%","top_empresa_peso_pais_num":11.5292908198,"top_empresa_peso_pais_str":"11.53%"},{"pais":"Poland","region":"Europa","peso_global_num":0.1541925487,"peso_global_str":"0.15%","peso_continente_num":1.214738552,"peso_continente_str":"1.21%","cant_empresas":28,"top_empresa":"Orlen Sa","top_empresa_peso_global_num":0.0148721736,"top_empresa_peso_global_str":"0.01%","top_empresa_peso_pais_num":9.6451960163,"top_empresa_peso_pais_str":"9.65%"},{"pais":"Thailand","region":"Asia-Pacífico","peso_global_num":0.1411112828,"peso_global_str":"0.14%","peso_continente_num":0.7085896688,"peso_continente_str":"0.71%","cant_empresas":91,"top_empresa":"Ptt Pcl Nvdr Nvdr","top_empresa_peso_global_num":0.0071394825,"top_empresa_peso_global_str":"< 0.01%","top_empresa_peso_pais_num":5.0594696617,"top_empresa_peso_pais_str":"5.06%"},{"pais":"Malaysia","region":"Asia-Pacífico","peso_global_num":0.1364242007,"peso_global_str":"0.14%","peso_continente_num":0.6850535074,"peso_continente_str":"0.69%","cant_empresas":106,"top_empresa":"Cimb Group  Bhd","top_empresa_peso_global_num":0.0126906552,"top_empresa_peso_global_str":"0.01%","top_empresa_peso_pais_num":9.3023489637,"top_empresa_peso_pais_str":"9.30%"},{"pais":"Greece","region":"Europa","peso_global_num":0.081025394,"peso_global_str":"0.08%","peso_continente_num":0.6383231268,"peso_continente_str":"0.64%","cant_empresas":21,"top_empresa":"Piraeus Bank Sa","top_empresa_peso_global_num":0.0141741756,"top_empresa_peso_global_str":"0.01%","top_empresa_peso_pais_num":17.4934978561,"top_empresa_peso_pais_str":"17.49%"},{"pais":"Ireland","region":"Europa","peso_global_num":0.0781643467,"peso_global_str":"0.08%","peso_continente_num":0.6157836167,"peso_continente_str":"0.62%","cant_empresas":8,"top_empresa":"Glenveagh Properties","top_empresa_peso_global_num":0.0275846431,"top_empresa_peso_global_str":"0.03%","top_empresa_peso_pais_num":35.2905695628,"top_empresa_peso_pais_str":"35.29%"},{"pais":"Kuwait","region":"África \/ Medio Oriente","peso_global_num":0.0772753267,"peso_global_str":"0.08%","peso_continente_num":4.2753865887,"peso_continente_str":"4.28%","cant_empresas":42,"top_empresa":"National Bank Of Kuwait  Kwd.1","top_empresa_peso_global_num":0.0237999572,"top_empresa_peso_global_str":"0.02%","top_empresa_peso_pais_num":30.798908597,"top_empresa_peso_pais_str":"30.80%"},{"pais":"Indonesia","region":"Asia-Pacífico","peso_global_num":0.0692765273,"peso_global_str":"0.07%","peso_continente_num":0.3478717688,"peso_continente_str":"0.35%","cant_empresas":60,"top_empresa":"Bank Rakyat Indonesia Perser","top_empresa_peso_global_num":0.0099823533,"top_empresa_peso_global_str":"< 0.01%","top_empresa_peso_pais_num":14.409430902,"top_empresa_peso_pais_str":"14.41%"},{"pais":"Qatar","region":"África \/ Medio Oriente","peso_global_num":0.0655036743,"peso_global_str":"0.07%","peso_continente_num":3.6241002476,"peso_continente_str":"3.62%","cant_empresas":25,"top_empresa":"Qatar National Bank","top_empresa_peso_global_num":0.0193023467,"top_empresa_peso_global_str":"0.02%","top_empresa_peso_pais_num":29.4675785293,"top_empresa_peso_pais_str":"29.47%"},{"pais":"Portugal","region":"Europa","peso_global_num":0.0643079085,"peso_global_str":"0.06%","peso_continente_num":0.5066217297,"peso_continente_str":"0.51%","cant_empresas":12,"top_empresa":"Banco Comercial Portugues R","top_empresa_peso_global_num":0.0175473875,"top_empresa_peso_global_str":"0.02%","top_empresa_peso_pais_num":27.2865156522,"top_empresa_peso_pais_str":"27.29%"},{"pais":"Turkey","region":"África \/ Medio Oriente","peso_global_num":0.0594658562,"peso_global_str":"0.06%","peso_continente_num":3.2900478712,"peso_continente_str":"3.29%","cant_empresas":79,"top_empresa":"Tupras Turkiye Petrol Rafine","top_empresa_peso_global_num":0.0052702728,"top_empresa_peso_global_str":"< 0.01%","top_empresa_peso_pais_num":8.862687086,"top_empresa_peso_pais_str":"8.86%"},{"pais":"Chile","region":"Latinoamérica","peso_global_num":0.0585821828,"peso_global_str":"0.06%","peso_continente_num":7.5263900603,"peso_continente_str":"7.53%","cant_empresas":22,"top_empresa":"Banco De Credito E Inversion","top_empresa_peso_global_num":0.0060155658,"top_empresa_peso_global_str":"< 0.01%","top_empresa_peso_pais_num":10.2685927327,"top_empresa_peso_pais_str":"10.27%"},{"pais":"Peru","region":"Latinoamérica","peso_global_num":0.0420743021,"peso_global_str":"0.04%","peso_continente_num":5.4055276562,"peso_continente_str":"5.41%","cant_empresas":4,"top_empresa":"Credicorp","top_empresa_peso_global_num":0.0233133239,"top_empresa_peso_global_str":"0.02%","top_empresa_peso_pais_num":55.4098885548,"top_empresa_peso_pais_str":"55.41%"},{"pais":"Philippines","region":"Asia-Pacífico","peso_global_num":0.0419651379,"peso_global_str":"0.04%","peso_continente_num":0.2107277504,"peso_continente_str":"0.21%","cant_empresas":24,"top_empresa":"Container Term Svcs","top_empresa_peso_global_num":0.0085874532,"top_empresa_peso_global_str":"< 0.01%","top_empresa_peso_pais_num":20.4633028051,"top_empresa_peso_pais_str":"20.46%"},{"pais":"Hungary","region":"Europa","peso_global_num":0.0378404304,"peso_global_str":"0.04%","peso_continente_num":0.2981092795,"peso_continente_str":"0.30%","cant_empresas":4,"top_empresa":"Richter Gedeon Nyrt","top_empresa_peso_global_num":0.0119667477,"top_empresa_peso_global_str":"0.01%","top_empresa_peso_pais_num":31.6242378847,"top_empresa_peso_pais_str":"31.62%"},{"pais":"New Zealand","region":"Asia-Pacífico","peso_global_num":0.027661074,"peso_global_str":"0.03%","peso_continente_num":0.1388999581,"peso_continente_str":"0.14%","cant_empresas":15,"top_empresa":"Fletcher Building","top_empresa_peso_global_num":0.0051740649,"top_empresa_peso_global_str":"< 0.01%","top_empresa_peso_pais_num":18.7052206239,"top_empresa_peso_pais_str":"18.71%"},{"pais":"Desconocido \/ Cash","region":"Otros","peso_global_num":0.027414489,"peso_global_str":"0.03%","peso_continente_num":100.0,"peso_continente_str":"100.00%","cant_empresas":32,"top_empresa":"Willis Towers Watson","top_empresa_peso_global_num":0.0050028227,"top_empresa_peso_global_str":"< 0.01%","top_empresa_peso_pais_num":18.2488270657,"top_empresa_peso_pais_str":"18.25%"},{"pais":"Colombia","region":"Latinoamérica","peso_global_num":0.0250110086,"peso_global_str":"0.03%","peso_continente_num":3.2133081652,"peso_continente_str":"3.21%","cant_empresas":9,"top_empresa":"Grupo Argos Sa","top_empresa_peso_global_num":0.0059434116,"top_empresa_peso_global_str":"< 0.01%","top_empresa_peso_pais_num":23.7631822391,"top_empresa_peso_pais_str":"23.76%"},{"pais":"Cayman Islands","region":"Norteamérica","peso_global_num":0.0245834822,"peso_global_str":"0.02%","peso_continente_num":0.0381473539,"peso_continente_str":"0.04%","cant_empresas":5,"top_empresa":"Trip.Com Group","top_empresa_peso_global_num":0.019346003,"top_empresa_peso_global_str":"0.02%","top_empresa_peso_pais_num":78.6951288103,"top_empresa_peso_pais_str":"78.70%"},{"pais":"Czech Republic","region":"Europa","peso_global_num":0.0134364894,"peso_global_str":"0.01%","peso_continente_num":0.1058535048,"peso_continente_str":"0.11%","cant_empresas":2,"top_empresa":"Moneta Money Bank As","top_empresa_peso_global_num":0.0072064864,"top_empresa_peso_global_str":"< 0.01%","top_empresa_peso_pais_num":53.6336999991,"top_empresa_peso_pais_str":"53.63%"},{"pais":"Egypt","region":"África \/ Medio Oriente","peso_global_num":0.009992545,"peso_global_str":"< 0.01%","peso_continente_num":0.5528542502,"peso_continente_str":"0.55%","cant_empresas":1,"top_empresa":"Commercial  Bank","top_empresa_peso_global_num":0.009992545,"top_empresa_peso_global_str":"< 0.01%","top_empresa_peso_pais_num":100.0,"top_empresa_peso_pais_str":"100.00%"},{"pais":"Bermuda","region":"Norteamérica","peso_global_num":0.0027179042,"peso_global_str":"< 0.01%","peso_continente_num":0.0042175007,"peso_continente_str":"< 0.01%","cant_empresas":4,"top_empresa":"Cushman","top_empresa_peso_global_num":0.0015165557,"top_empresa_peso_global_str":"< 0.01%","top_empresa_peso_pais_num":55.7987160303,"top_empresa_peso_pais_str":"55.80%"}];
+
+                $('#tabla-paises').DataTable({
+                    "data": datosPaises,
+                    "deferRender": true,
+                    "pageLength": 15,
+                    "lengthMenu": [[10, 15, 25, 50, 100, -1], [10, 15, 25, 50, 100, "Todos"]],
+                    "order": [[2, "desc"]], 
+                    "columns": [
+                        { "data": "pais" },
+                        { "data": "region" },
+                        { "data": "peso_global_num" },
+                        { "data": "peso_continente_num" },
+                        { "data": "cant_empresas" },
+                        { "data": "top_empresa" },
+                        { "data": "top_empresa_peso_global_num" },
+                        { "data": "top_empresa_peso_pais_num" }
+                    ],
+                    "dom": 'Blfrtip',
+                    "buttons": [
+                        {
+                            extend: 'colvis',
+                            text: '👁️ Columnas Visibles',
+                            postfixButtons: [ 'colvisRestore' ]
+                        }
+                    ],
+                    "columnDefs": [
+                        {
+                            "targets": [0],
+                            "render": function ( data, type, row ) {
+                                if ( type === 'sort' || type === 'type' ) { return data; }
+                                var emoji = mapeoBanderas[data] || '🌐';
+                                return emoji + " " + data;
+                            }
+                        },
+                        {
+                            "targets": [2],
+                            "render": function ( data, type, row ) { return type === 'display' ? row.peso_global_str : data; }
+                        },
+                        {
+                            "targets": [3],
+                            "render": function ( data, type, row ) { return type === 'display' ? row.peso_continente_str : data; }
+                        },
+                        {
+                            "targets": [6],
+                            "render": function ( data, type, row ) { return type === 'display' ? row.top_empresa_peso_global_str : data; }
+                        },
+                        {
+                            "targets": [7],
+                            "render": function ( data, type, row ) { return type === 'display' ? row.top_empresa_peso_pais_str : data; }
+                        }
+                    ],
+                    "language": {
+                        "url": "https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json"
+                    }
+                });
+            });
+        </script>
+    </body>
+    </html>
+    
